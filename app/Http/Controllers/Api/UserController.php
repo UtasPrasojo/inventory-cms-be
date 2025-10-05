@@ -1,15 +1,22 @@
-/**
- * @OA\Get(
- *     path="/api/users",
- *     summary="Get list of users",
- *     tags={"Users"},
- *     @OA\Response(
- *         response=200,
- *         description="Success"
- *     )
- * )
- */
-public function index()
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+
+class UserController extends Controller
 {
-    return User::all();
+    /**
+     * @OA\Get(
+     *     path="/users",a
+     *     summary="Get all users",
+     *     tags={"User"},
+     *     @OA\Response(response=200, description="Success")
+     * )
+     */
+    public function index()
+    {
+        return response()->json(['message' => 'All users']);
+    }
 }
